@@ -1,0 +1,161 @@
+.layout-container {
+  display: flex;
+  background: linear-gradient(135deg, #f7f9fc, #ffffff);
+  min-height: 100vh;
+  font-family: "Poppins", "Segoe UI", Roboto, sans-serif;
+  color: #2c3e50;
+}
+
+app-sidenav {
+  width: 230px;
+  background: #ffffff;
+  border-right: 1px solid rgba(0,0,0,0.05);
+  box-shadow: 2px 0 15px rgba(0,0,0,0.03);
+}
+
+.transfer-container {
+  flex: 1;
+  padding: 50px;
+  max-width: 500px;
+  margin-left: 230px;
+  box-sizing: border-box;
+  background: #ffffff;
+  border-radius: 20px;
+  box-shadow: 0 10px 25px rgba(0,0,0,0.05);
+  
+  
+  max-height: 600px;  
+  overflow-y: auto; 
+}
+
+h2 {
+  font-size: 32px;
+  font-weight: 700;
+  color: #1a2b49;
+  margin-bottom: 40px;
+  text-align: center;
+  letter-spacing: -0.5px;
+}
+
+form {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+label {
+  font-size: 16px;
+  font-weight: 600;
+  color: #2f3b52;
+  margin-bottom: 8px;
+  display: block;
+}
+
+input, select {
+  width: 100%;
+  padding: 12px;
+  border: 1px solid rgba(0,0,0,0.1);
+  border-radius: 8px;
+  font-size: 16px;
+  color: #2f3b52;
+  background: #f9fafc;
+  box-sizing: border-box;
+  transition: border-color 0.3s ease;
+}
+
+input:focus, select:focus {
+  outline: none;
+  border-color: #4facfe;
+  box-shadow: 0 0 5px rgba(79, 172, 254, 0.3);
+}
+
+button {
+  padding: 14px;
+  background: linear-gradient(135deg, #4facfe, #00f2fe);
+  color: #fff;
+  border: none;
+  border-radius: 8px;
+  font-size: 16px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: opacity 0.3s ease, transform 0.3s ease;
+}
+
+button:hover:not(:disabled) {
+  opacity: 0.85;
+  transform: translateY(-2px);
+}
+
+button:disabled {
+  background: #ccc;
+  cursor: not-allowed;
+  transform: none;
+}
+
+.success-message {
+  margin-top: 20px;
+  color: #2ecc71;
+  font-size: 16px;
+  font-weight: 500;
+  text-align: center;
+}
+
+.error-message {
+  margin-top: 5px;
+  color: #e63946;
+  font-size: 14px;
+  font-weight: 500;
+  text-align: left;
+}
+
+.loading-message {
+  text-align: center;
+  font-size: 18px;
+  color: #6b7280;
+  margin-top: 30px;
+  font-weight: 500;
+}
+
+.retry-button {
+  margin-top: 10px;
+  background: #e63946;
+  color: white;
+  border-radius: 8px;
+  padding: 12px;
+  font-weight: 600;
+  cursor: pointer;
+  border: none;
+  transition: background-color 0.3s ease;
+  width: 100%;
+}
+
+.retry-button:hover {
+  background: #d62828;
+}
+
+@media (max-width: 768px) {
+  app-sidenav {
+    position: relative;
+    width: 100%;
+    height: auto;
+    border-right: none;
+    box-shadow: none;
+    padding: 15px 10px;
+  }
+
+  .transfer-container {
+    margin-left: 0;
+    padding: 20px;
+    max-width: 100%;
+  }
+
+  input, select {
+    padding: 10px;
+    font-size: 14px;
+  }
+
+  button, .retry-button {
+    padding: 12px;
+    font-size: 14px;
+  }
+}

@@ -1,0 +1,62 @@
+<div class="login-container">
+  <div class="login-card">
+    <h2 class="login-card__heading">Inscription à votre espace client</h2>
+    
+    <form [formGroup]="registerForm" (ngSubmit)="onSubmit()">
+      <div class="login-card__input-group">
+        <label for="name">Nom</label>
+        <input id="name" type="text" formControlName="name" required />
+        <div *ngIf="registerForm.get('name')?.invalid && registerForm.get('name')?.touched" class="login-card__error">
+          Le nom est requis.
+        </div>
+      </div>
+
+      <div class="login-card__input-group">
+        <label for="clientCode">Code client</label>
+        <input id="clientCode" type="text" formControlName="clientCode" required />
+        <div *ngIf="registerForm.get('clientCode')?.invalid && registerForm.get('clientCode')?.touched" class="login-card__error">
+          Le code client doit contenir exactement 8 caractères.
+        </div>
+      </div>
+
+      <div class="login-card__input-group">
+        <label for="mail">Email</label>
+        <input id="mail" type="email" formControlName="mail" required />
+        <div *ngIf="registerForm.get('mail')?.invalid && registerForm.get('mail')?.touched" class="login-card__error">
+          Veuillez entrer un email valide.
+        </div>
+      </div>
+
+      <div class="login-card__input-group">
+        <label for="cin">CIN</label>
+        <input id="cin" type="text" formControlName="cin" required />
+        <div *ngIf="registerForm.get('cin')?.invalid && registerForm.get('cin')?.touched" class="login-card__error">
+          Le CIN est requis.
+        </div>
+      </div>
+
+      <div class="login-card__input-group">
+        <label for="password">Mot de passe</label>
+        <input id="password" type="password" formControlName="password" required />
+        <div *ngIf="registerForm.get('password')?.invalid && registerForm.get('password')?.touched" class="login-card__error">
+          Le mot de passe doit contenir au moins 6 caractères.
+        </div>
+      </div>
+
+      <div class="login-card__input-group">
+        <label for="confirmPassword">Confirmer le mot de passe</label>
+        <input id="confirmPassword" type="password" formControlName="confirmPassword" required />
+        <div *ngIf="registerForm.errors?.['mismatch'] && registerForm.get('confirmPassword')?.touched" class="login-card__error">
+          Les mots de passe ne correspondent pas.
+        </div>
+      </div>
+
+      <button type="submit" class="login-card__button" [disabled]="registerForm.invalid">S'inscrire</button>
+      <div class="login-card__message">{{ message }}</div>
+    </form>
+
+    <div class="forgot-password">
+      <a [routerLink]="['/login']">Déjà un compte ? Connectez-vous</a>
+    </div>
+  </div>
+</div>

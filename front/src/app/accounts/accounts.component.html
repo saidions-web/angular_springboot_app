@@ -1,0 +1,50 @@
+<div class="layout-container">
+     <app-sidenav></app-sidenav>
+
+     <div class="accounts-container">
+       <h2>Mes Comptes Bancaires</h2>
+       <p *ngIf="errorMessage" class="error-message">{{ errorMessage }}</p>
+
+       <table class="accounts-table" *ngIf="user && user.accounts && user.accounts.length > 0; else noAccounts">
+         <thead>
+           <tr>
+             <th>Compte</th>
+             <th>Solde</th>
+             <th>Type</th>
+             <th>Action</th>
+           </tr>
+         </thead>
+         <tbody>
+           <tr *ngFor="let account of user.accounts">
+             <td>{{ maskAccountNumber(account.numr) }}</td>
+             <td>{{ account.solde_actuel | number:'1.2-2' }} TND</td>
+             <td>{{ account.type }}</td>
+             <td>
+               <a href="javascript:void(0)" (click)="viewDetails(account.id)">[ Voir détails ]</a>
+             </td>
+           </tr>
+         </tbody>
+       </table>
+
+       <ng-template #noAccounts>
+         <p>Aucun compte disponible.</p>
+       </ng-template>
+
+       <div class="modal" *ngIf="showModal" role="dialog" aria-labelledby="modalTitle">
+         <div class="modal-content">
+           <span class="close-button" (click)="closeModal()" aria-label="Fermer le modal">&times;</span>
+           <h2 id="modalTitle">Détails du Compte</h2>
+           <div *ngIf="selectedAccount; else noAccount">
+             <p><strong>Numéro de compte:</strong> {{ selectedAccount.numr || 'Non disponible' }}</p>
+             <p><strong>Clé du compte:</strong> {{ selectedAccount.accountKey || 'Non disponible' }}</p>
+             <p><strong>Solde:</strong> {{ selectedAccount.solde_actuel | number:'1.2-2' || 'Non disponible' }} TND</p>
+             <p><strong>Type:</strong> {{ selectedAccount.type || 'Non disponible' }}</p>
+           </div>
+           <ng-template #noAccount>
+             <p>Aucune information disponible.</p>
+           </ng-template>
+           <button class="close-btn" (click)="closeModal()">Fermer</button>
+         </div>
+       </div>
+     </div>
+   </div>

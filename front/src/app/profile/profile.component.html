@@ -1,0 +1,56 @@
+<div class="layout-container">
+  <app-sidenav></app-sidenav>
+
+  <div class="profile-container">
+    <div class="profile-wrapper">
+      <div class="navbar">
+        <span class="username">Mon Profil</span>
+        <div class="navbar-right">
+          <span class="time-info">11:07 | 2025</span>
+        </div>
+      </div>
+
+      <div class="content">
+        <div *ngIf="isLoading" class="loading">Chargement...</div>
+        <div *ngIf="errorMessage && !isLoading" class="error">{{ errorMessage }}</div>
+
+        <div *ngIf="!isLoading && !errorMessage && user" class="profile-card">
+          <div class="profile-left">
+            <img class="profile-picture" [src]="'https://www.w3schools.com/howto/img_avatar.png'" alt="Profile Picture" />
+            
+            <h2>{{ user.name }}</h2>
+            <span class="premium-badge">Premium Client</span>
+          </div>
+
+          <div class="profile-right">
+            <h3>Détails du Compte</h3>
+            <div class="detail-row">
+              <strong>Mon Email</strong>
+              <span>{{ user.mail }}</span>
+            </div>
+            <div class="detail-row">
+              <strong>Mon CIN</strong>
+              <span>{{ user.cin }}</span>
+            </div>
+            <div class="detail-row">
+              <strong>Mon Code Client</strong>
+              <span>{{ user.clientCode }}</span>
+            </div>
+            <div class="availability">
+              <span class="available-indicator"></span>
+              Disponible pour Support
+            </div>
+            <div class="badges">
+              <span class="badge">Client Fidèle</span>
+            </div>
+            <div class="tags">
+              <span>#Banque</span>, <span>#Service</span>, <span>#Premium</span>
+            </div>
+          </div>
+        </div>
+
+        <p *ngIf="!isLoading && !errorMessage && !user">Aucune information utilisateur disponible.</p>
+      </div>
+    </div>
+  </div>
+</div>

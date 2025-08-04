@@ -1,0 +1,174 @@
+.layout-container {
+  display: flex;
+  background: linear-gradient(135deg, #f7f9fc, #eef2f7);
+  min-height: 100vh;
+  font-family: "Poppins", "Segoe UI", Roboto, sans-serif;
+  color: #2c3e50;
+}
+
+app-sidenav {
+  width: 220px;
+  background: var(--color-sidebar-bg);
+  color: var(--color-white);
+
+}
+
+.accounts-container {
+  flex: 1;
+  padding: 50px;
+  max-width: 1100px;
+  margin: 0 auto;
+  box-sizing: border-box;
+}
+
+h2 {
+  font-size: 32px;
+  font-weight: 700;
+  color: #1a2b49;
+  margin-bottom: 40px;
+  text-align: center;
+  letter-spacing: -0.5px;
+}
+
+.filters-container {
+  display: flex;
+  gap: 20px;
+  margin-bottom: 30px;
+  background: #ffffff;
+  padding: 20px;
+  border-radius: 10px;
+  box-shadow: 0 5px 15px rgba(0,0,0,0.05);
+}
+
+.filter-group {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.filter-group label {
+  font-size: 14px;
+  font-weight: 600;
+  color: #2f3b52;
+}
+
+.filter-group input,
+.filter-group select {
+  padding: 10px;
+  border: 1px solid #e0e4e9;
+  border-radius: 8px;
+  font-size: 14px;
+  color: #2f3b52;
+  background: #f7f9fc;
+}
+
+.filter-group input:focus,
+.filter-group select:focus {
+  outline: none;
+  border-color: #4facfe;
+  box-shadow: 0 0 5px rgba(79, 172, 254, 0.3);
+}
+
+.accounts-table {
+  width: 100%;
+  border-collapse: collapse;
+  background: #ffffff;
+  border-radius: 20px;
+  overflow: hidden;
+  box-shadow: 0 10px 25px rgba(0,0,0,0.05);
+}
+
+.accounts-table thead {
+  background: linear-gradient(135deg, #4facfe, #00f2fe);
+}
+
+.accounts-table th {
+  padding: 18px;
+  text-align: center;
+  font-size: 15px;
+  font-weight: 600;
+  text-transform: uppercase;
+  color: #fff;
+  letter-spacing: 0.8px;
+}
+
+.accounts-table td {
+  padding: 18px;
+  font-size: 16px;
+  font-weight: 500;
+  text-align: center;
+  border-bottom: 1px solid rgba(0,0,0,0.05);
+  color: #2f3b52;
+}
+
+.accounts-table tbody tr {
+  transition: all 0.25s ease;
+}
+
+.accounts-table tbody tr:hover {
+  background: #f4faff;
+  transform: scale(1.01);
+}
+
+.debit-amount {
+  color: #e74c3c !important;
+  font-weight: 600;
+}
+
+.credit-amount {
+  color: #27ae60 !important;
+  font-weight: 600;
+}
+
+p {
+  text-align: center;
+  font-size: 18px;
+  color: #6b7280;
+  margin-top: 30px;
+  font-weight: 500;
+}
+
+@media (max-width: 768px) {
+  app-sidenav {
+    position: relative;
+    width: 100%;
+    height: auto;
+    border-right: none;
+    box-shadow: none;
+    padding: 15px 10px;
+  }
+
+  .accounts-container {
+    margin: 0 auto;
+    padding: 20px;
+    max-width: 100%;
+  }
+
+  .filters-container {
+    flex-direction: column;
+    gap: 15px;
+  }
+
+  .accounts-table th,
+  .accounts-table td {
+    padding: 14px;
+    font-size: 14px;
+  }
+}
+.pagination-controls {
+  margin-top: 20px;
+  text-align: center;
+}
+.pagination-controls button {
+  padding: 10px 15px;
+  margin: 0 10px;
+  background-color: #4facfe;
+  color: white;
+  border: none;
+  border-radius: 8px;
+  cursor: pointer;
+}
+.pagination-controls button:disabled {
+  background-color: #a3a3a3;
+  cursor: not-allowed;
+}

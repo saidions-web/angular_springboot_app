@@ -1,0 +1,53 @@
+<div class="layout-container">
+  <app-sidenav></app-sidenav>
+  <div class="transfer-container">
+    <h2>Virement Interne</h2>
+
+    <ng-container *ngIf="isLoading">
+      <p class="loading-message">Chargement...</p>
+    </ng-container>
+
+    <ng-container *ngIf="errorMessage">
+      <p class="error-message">{{ errorMessage }}</p>
+      <button *ngIf="!isLoading" (click)="retryLoadAccounts()" class="retry-button">Réessayer</button>
+    </ng-container>
+
+    <form [formGroup]="transferForm" (ngSubmit)="onSubmit()" *ngIf="!isLoading">
+      <div>
+        <label for="sourceNumr">Compte Source</label>
+        <input id="sourceNumr" type="text" formControlName="sourceNumr" (input)="clearMessages()" aria-label="Compte Source" />
+        <div *ngIf="transferForm.get('sourceNumr')?.invalid && transferForm.get('sourceNumr')?.touched" class="error-message">
+          Veuillez entrer un numéro de compte source valide (14 chiffres).
+        </div>
+      </div>
+
+      <div>
+        <label for="destinationNumr">Compte Destinataire</label>
+        <input id="destinationNumr" type="text" formControlName="destinationNumr" (input)="clearMessages()" aria-label="Compte Destinataire" />
+        <div *ngIf="transferForm.get('destinationNumr')?.invalid && transferForm.get('destinationNumr')?.touched" class="error-message">
+          Veuillez entrer un numéro de compte destinataire valide (14 chiffres).
+        </div>
+      </div>
+
+      <div>
+        <label for="accountKey">Code Secret (4 chiffres)</label>
+        <input id="accountKey" type="text" formControlName="accountKey" (input)="clearMessages()" aria-label="Code Secret" />
+        <div *ngIf="transferForm.get('accountKey')?.invalid && transferForm.get('accountKey')?.touched" class="error-message">
+          Veuillez entrer un code de 4 chiffres.
+        </div>
+      </div>
+
+      <div>
+        <label for="amount">Montant</label>
+        <input id="amount" type="number" formControlName="amount" (input)="clearMessages()" aria-label="Montant" />
+        <div *ngIf="transferForm.get('amount')?.invalid && transferForm.get('amount')?.touched" class="error-message">
+          Veuillez entrer un montant valide supérieur à 0.
+        </div>
+      </div>
+
+      <button type="submit" [disabled]="transferForm.invalid || isLoading">Valider</button>
+    </form>
+
+    <p *ngIf="successMessage && !isLoading" class="success-message">{{ successMessage }}</p>
+  </div>
+</div>

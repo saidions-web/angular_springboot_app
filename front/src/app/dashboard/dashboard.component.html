@@ -1,0 +1,43 @@
+<div class="layout-container">
+  <app-sidenav></app-sidenav>
+  <div class="dashboard-container">
+    <div class="dashboard-wrapper">
+      <div class="navbar">
+        <span class="username">Bonjour, {{ user?.name || 'Utilisateur' }}</span>
+        <div class="navbar-right">
+          <span class="time-info">11:13 | 2025</span>
+          <img class="avatar" [src]="'https://www.w3schools.com/howto/img_avatar.png'" alt="Avatar" />
+        </div>
+      </div>
+
+      <div class="content">
+        <div class="card">
+          <h2>Votre solde</h2>
+          <p class="balance">Solde total: {{ soldeTotal }} TND</p>
+        </div>
+
+        <div class="card">
+          <h3>Vos comptes</h3>
+          <a class="account-card-link" [routerLink]="['/account']">
+            <div class="account" *ngFor="let account of user?.accounts">
+              <span>{{ account.type }} ({{ maskAccountNumber(account.numr) }})</span>
+            </div>
+          </a>
+          <p *ngIf="!user?.accounts?.length">No accounts available.</p>
+        </div>
+
+        <div class="card">
+          <h3>Dernières transactions</h3>
+          <ul class="transactions-list" *ngIf="recentTransactions.length > 0">
+            <li *ngFor="let t of recentTransactions" 
+                [class.debit-amount]="t.transactionType === 'Débit'"
+                [class.credit-amount]="t.transactionType === 'Crédit'">
+              ▸ {{ t.date | date:'dd/MM' }} - {{ t.libelle }} {{ formatMontant(t.montant, t.transactionType) }}
+            </li>
+          </ul>
+          <p *ngIf="recentTransactions.length === 0">Aucune transaction récente.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
